@@ -1,0 +1,39 @@
+name: social
+version: 0.1.0
+description: "Social media analyst. Mines your own DM history (Facebook, Instagram, Reddit data exports) with the social plugin, and keeps its own Hindsight bank."
+hermes_requires: ">=0.23.0"
+author: "tewing"
+license: "MIT"
+
+env_requires:
+  - name: OLLAMA_API_KEY
+    description: "Ollama Cloud key for the default model (glm-5.3-flash:cloud via the custom provider in config.yaml)."
+    required: true
+  - name: HINDSIGHT_MODE
+    description: "Hindsight mode, e.g. local_external for a self-hosted server."
+    required: false
+    default: ""
+  - name: HINDSIGHT_API_URL
+    description: "Hindsight server URL."
+    required: false
+    default: ""
+  - name: HINDSIGHT_BANK_ID
+    description: "Hindsight bank for this profile only. Use a separate bank so DM content stays out of other profiles' memory."
+    required: false
+    default: ""
+  - name: HINDSIGHT_API_KEY
+    description: "Hindsight tenant API key, if the server requires one."
+    required: false
+    default: ""
+  - name: SOCIAL_SELF_NAMES
+    description: "Optional comma-separated names/usernames that are you, if auto-detection guesses wrong."
+    required: false
+    default: ""
+
+# Plugins can't ship in a distribution: the deployment installs `social`
+# (tewing/social-hermes-plugin) and hindsight.
+distribution_owned:
+  - SOUL.md
+  - config.yaml
+  - profile.yaml
+  - distribution.yaml
