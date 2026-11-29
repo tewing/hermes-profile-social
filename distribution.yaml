@@ -1,6 +1,6 @@
 name: social
-version: 0.1.0
-description: "Social media analyst. Mines your own DM history (Facebook, Instagram, Reddit data exports) with the social plugin, and keeps its own Hindsight bank."
+version: 0.1.1
+description: "Social media analyst. Mines your own DM history (Facebook, Instagram, Reddit data exports) with the social plugin, reads live Instagram DMs read-only via the instagram-dm MCP, and keeps its own Hindsight bank."
 hermes_requires: ">=0.23.0"
 author: "tewing"
 license: "MIT"
@@ -25,13 +25,26 @@ env_requires:
     description: "Hindsight tenant API key, if the server requires one."
     required: false
     default: ""
+  - name: INSTAGRAM_SESSION_ID
+    description: "Instagram sessionid cookie for the instagram-dm MCP (the deployment registers the server). Live account access: keep it in this profile's secret only."
+    required: false
+    default: ""
+  - name: INSTAGRAM_CSRF_TOKEN
+    description: "Instagram csrftoken cookie for the instagram-dm MCP."
+    required: false
+    default: ""
+  - name: INSTAGRAM_DS_USER_ID
+    description: "Instagram ds_user_id cookie for the instagram-dm MCP."
+    required: false
+    default: ""
   - name: SOCIAL_SELF_NAMES
     description: "Optional comma-separated names/usernames that are you, if auto-detection guesses wrong."
     required: false
     default: ""
 
 # Plugins can't ship in a distribution: the deployment installs `social`
-# (tewing/social-hermes-plugin) and hindsight.
+# (tewing/social-hermes-plugin) and hindsight, and registers the instagram-dm
+# MCP with a read-only tools.include list.
 distribution_owned:
   - SOUL.md
   - config.yaml
