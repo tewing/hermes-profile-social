@@ -1,5 +1,5 @@
 name: social
-version: 0.1.1
+version: 0.1.2
 description: "Social media analyst. Mines your own DM history (Facebook, Instagram, Reddit data exports) with the social plugin, reads live Instagram DMs read-only via the instagram-dm MCP, and keeps its own Hindsight bank."
 hermes_requires: ">=0.23.0"
 author: "tewing"
